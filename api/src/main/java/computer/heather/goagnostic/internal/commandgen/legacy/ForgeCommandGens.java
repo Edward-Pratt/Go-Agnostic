@@ -1,4 +1,4 @@
-package computer.heather.goagnostic.internal.commandgen.forge;
+package computer.heather.goagnostic.internal.commandgen.legacy;
 
 import java.io.File;
 import java.io.FileOutputStream;

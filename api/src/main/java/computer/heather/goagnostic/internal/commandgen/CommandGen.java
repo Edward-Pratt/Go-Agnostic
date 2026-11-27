@@ -20,8 +20,8 @@ import computer.heather.goagnostic.api.annotations.Command.Require;
 import computer.heather.goagnostic.api.annotations.Mod;
 import computer.heather.goagnostic.api.annotations.Mod.Target;
 import computer.heather.goagnostic.internal.asm.InstructionParser;
-import computer.heather.goagnostic.internal.commandgen.forge.ForgeCommandGens;
-import computer.heather.goagnostic.internal.commandgen.neoforge.NeoforgeCommandGens;
+import computer.heather.goagnostic.internal.commandgen.legacy.ForgeCommandGens;
+import computer.heather.goagnostic.internal.commandgen.misc.BrigadierCommandGens;
 
 
 public abstract class CommandGen {
@@ -116,11 +116,11 @@ public abstract class CommandGen {
         switch (target) {
 
             case NEO_1_21:
-                return new NeoforgeCommandGens.NEO_1_21(target.getImplName());
+                return new BrigadierCommandGens.BASE(target.getImplName());
             
             //now this is a big test
             case FORGE_1_16:
-                return new NeoforgeCommandGens.NEO_1_21(target.getImplName());
+                return new BrigadierCommandGens.BASE(target.getImplName());
             
             case FORGE_1_12:
                 return new ForgeCommandGens.FORGE_1_12(target.getImplName(), qualifiedName);

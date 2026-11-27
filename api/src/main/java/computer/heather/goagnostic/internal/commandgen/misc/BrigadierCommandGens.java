@@ -1,4 +1,4 @@
-package computer.heather.goagnostic.internal.commandgen.neoforge;
+package computer.heather.goagnostic.internal.commandgen.misc;
 
 import java.io.IOException;
 
@@ -18,15 +18,15 @@ import computer.heather.goagnostic.internal.annotationprocessors.ModProcessor;
 import computer.heather.goagnostic.internal.commandgen.CommandGen;
 import computer.heather.goagnostic.internal.util.ProcessorUtils;
 
-public class NeoforgeCommandGens {
+public class BrigadierCommandGens {
     
-    public static class NEO_1_21 extends CommandGen {
+    public static class BASE extends CommandGen {
 
         int count = 3;
 
-        public NEO_1_21(String implName) throws IOException {
+        public BASE(String implName) throws IOException {
             super(
-                ProcessorUtils.readAllBytes(NEO_1_21.class.getResourceAsStream("/templates/GoAgnosticTemplate-" + implName + "/goagnosticmodgroup/goagnosticmodid/goagnosticcommandnamecommand.class.bin"))
+                ProcessorUtils.readAllBytes(BASE.class.getResourceAsStream("/templates/GoAgnosticTemplate-" + implName + "/goagnosticmodgroup/goagnosticmodid/goagnosticcommandnamecommand.class.bin"))
             );
             //TODO Auto-generated constructor stub
         }
