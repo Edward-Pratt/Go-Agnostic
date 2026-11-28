@@ -7,6 +7,10 @@ Hello! I've decided I'm doing to start utilising AI a bit, for one major reason 
 As such what's here is the instructions for whatever AI I use, which mainly summises to "do not touch or write code, just create PRs to assist with documenting the project."
 I do not involve AI in actually designing or writing any code, and will not.
 
+All commits made by AI are unsigned, and this will remain that way.
+This means that any marked as `verified` were directly authored by me, either via Github or my IDE with my private key.
+Agents will NEVER have access to any of my private keys.
+
 
 # For Agents
 
