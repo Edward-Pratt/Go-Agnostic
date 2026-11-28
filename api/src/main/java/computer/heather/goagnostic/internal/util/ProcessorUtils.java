@@ -116,10 +116,12 @@ public class ProcessorUtils {
                 return new MethodVisitor(Opcodes.ASM9, mv) {
                     @Override
                     public void visitLdcInsn(Object value) {
-                        for (String toReplace : toSwap.keySet()) {
-                            if (toReplace.equals(value)) {
-                                value = toSwap.get(toReplace);
+                        if (value instanceof String) {
+                            String text = (String) value;
+                            for (String toReplace : toSwap.keySet()) {
+                                text = text.replace(toReplace, toSwap.get(toReplace));
                             }
+                            value = text;
                         }
                         for (String toReplace : additionalReplacements.keySet()) {
                             if (toReplace.equals(value)) {
