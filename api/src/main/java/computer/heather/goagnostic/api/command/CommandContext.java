@@ -33,16 +33,15 @@ public class CommandContext {
         this.args = args;
     }
 
-    @SuppressWarnings("unchecked")
 	/**
 	 * Retrieve a declared argument using its expected Java type.
-	 * Arguments aren't available in requirement checks.
+	 * Arguments aren't available in requirement checks. An unknown argument name is an error.
 	 * @param <T> the expected Java type.
 	 * @param arg the declared argument name.
 	 * @return the parsed argument.
 	 * @throws ClassCastException if the returned value is used as an incompatible type.
-	 * An unknown argument name is an error.
 	 */
+    @SuppressWarnings("unchecked")
 	public <T> T getArgument(String arg) {
         return (T) args.get(arg);
     }
