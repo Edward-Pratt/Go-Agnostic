@@ -259,14 +259,14 @@ public class ForgeCommandGens {
             }
 
             //Create the method
-            createMethod(Opcodes.ACC_PUBLIC, "func_71518_a", "(Lnet/minecraft/command/ICommandSender;)Z");
+            createMethod(Opcodes.ACC_PUBLIC, "func_71519_b", "(Lnet/minecraft/command/ICommandSender;)Z");
 
             //Then inject into it
             String toInject = new String(ProcessorUtils.readAllBytes(CommandProcessor.class.getResourceAsStream("/commandgen/" + target.getImplName() + "/requires")))
                 .replace("REQUIREOWNER", className)
                 .replace("REQUIREFUNC", element.getSimpleName());
                 
-            injectIntoMethod(0, "func_71518_a", toInject);
+            injectIntoMethod(0, "func_71519_b", toInject);
         }
 
         @Override
