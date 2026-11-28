@@ -16,6 +16,8 @@ AI agents are authorised to assist with documentation only. Their purpose is to 
 
 These instructions apply throughout the repository. Additional `AGENTS.md` files may provide more specific instructions, but must not relax the restrictions on code changes or repository write operations outlined here.
 
+All actions must be clearly marked as done by the agent performing said action.
+
 ## Documentation-only policy
 
 **NEVER write or modify actual implementation code.**
