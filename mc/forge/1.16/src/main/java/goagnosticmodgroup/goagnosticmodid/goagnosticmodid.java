@@ -10,6 +10,7 @@ import org.apache.logging.log4j.Logger;
 import computer.heather.goagnostic.api.baseclasses.GoAgnosticMod;
 import computer.heather.goagnostic.api.util.placeholders.GoAgnosticModPlaceholder;
 import goagnosticmodgroup.goagnosticmodid.util.Player;
+import goagnosticmodgroup.goagnosticmodid.util.Server;
 import goagnosticmodgroup.goagnosticmodid.util.chat.ChatHandler;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.common.MinecraftForge;
@@ -47,6 +48,7 @@ public class goagnosticmodid
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(new ChatHandler());
+        goAgnosticMod.internal_setServerSupplier(() -> new Server());
     }
 
     @SubscribeEvent
