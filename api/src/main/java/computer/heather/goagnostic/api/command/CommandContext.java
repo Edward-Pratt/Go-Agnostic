@@ -24,7 +24,11 @@ public class CommandContext {
 
     @SuppressWarnings("unchecked")
 	public <T> T getArgument(String arg) {
-        return (T) args.get(arg);
+        T out = (T) args.get(arg);
+        if (out != null) {
+            return out;
+        }
+        throw new IllegalArgumentException("No such argument: " + arg);
     }
 
     /*
