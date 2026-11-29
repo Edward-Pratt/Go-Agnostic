@@ -38,17 +38,17 @@ public class Player implements computer.heather.goagnostic.api.util.player.Playe
 
     @Override
     public int getX() {
-        return (int) player.posX;
+        return (int) Math.floor(player.posX);
     }
 
     @Override
     public int getY() {
-        return (int) player.posY;
+        return (int) Math.floor(player.posY);
     }
 
     @Override
     public int getZ() {
-        return (int) player.posZ;
+        return (int) Math.floor(player.posZ);
     }
 
     @Override
