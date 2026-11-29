@@ -63,7 +63,7 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
 
             @Override
             public void addChatMessage(IChatComponent message) {
-                joiner.add(message.getFormattedText());
+                joiner.add(message.getUnformattedText());
             }
 
             @Override

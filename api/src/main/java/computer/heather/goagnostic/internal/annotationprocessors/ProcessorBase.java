@@ -39,6 +39,7 @@ public class ProcessorBase extends AbstractProcessor {
     public static final String[] otherClasses = new String[] {
         "/util/Player",
         "/util/Server",
+        "/util/Server$1",
         "/util/chat/ChatHandler",
         "/util/chat/Message",
         "/util/CommandHandler",

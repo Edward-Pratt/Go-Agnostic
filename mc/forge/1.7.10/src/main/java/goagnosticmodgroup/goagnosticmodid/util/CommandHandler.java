@@ -69,7 +69,10 @@ public class CommandHandler {
             method.invoke(null, ctx);
         } catch (Exception e) {
             sender.addChatMessage(new ChatComponentText(Colour.RED + "An error occured:"));
-            sender.addChatMessage(new ChatComponentText(Colour.RED + e.getMessage()));
+            String[] lines = String.valueOf(e.getMessage()).split("\n");
+            for (String line : lines) {
+                sender.addChatMessage(new ChatComponentText(Colour.RED + line));
+            }
         }
     }
 
