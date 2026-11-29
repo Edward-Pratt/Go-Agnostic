@@ -4,6 +4,7 @@ import computer.heather.goagnostic.api.util.chat.ChatManager;
 import goagnosticmodgroup.goagnosticmodid.goagnosticmodid;
 import goagnosticmodgroup.goagnosticmodid.util.Player;
 import net.minecraft.util.Util;
+import net.minecraft.util.text.ChatType;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraftforge.event.ServerChatEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -17,7 +18,7 @@ public class ChatHandler {
 
 
     public void sendMessage(String message) {
-        goagnosticmodid.server.sendMessage(new StringTextComponent(message), Util.NIL_UUID);
+        goagnosticmodid.server.getPlayerList().broadcastMessage(new StringTextComponent(message), ChatType.CHAT, Util.NIL_UUID);
     }
 
 
