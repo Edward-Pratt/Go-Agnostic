@@ -16,7 +16,7 @@ public class ChatHandler {
 
 
     public void sendMessage(String message) {
-        goagnosticmodid.server.sendSystemMessage(Component.literal(message));
+        goagnosticmodid.server.getPlayerList().broadcastSystemMessage(Component.literal(message), false);
     }
 
 
