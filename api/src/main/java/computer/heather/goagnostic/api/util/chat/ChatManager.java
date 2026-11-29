@@ -9,7 +9,12 @@ public class ChatManager {
 
     //Mods use this if they're interested in listening to chat.
     public static void setChatListener(Consumer<ChatMessage> consumer) {
-        chatListener = consumer;
+        if (consumer == null) {
+            chatListener = (msg) -> {};
+        }
+        else {
+            chatListener = consumer;
+        }
     }
 
 
