@@ -122,7 +122,9 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 
-
+java {
+    withJavadocJar()
+}
 
 publishing {
     repositories {
