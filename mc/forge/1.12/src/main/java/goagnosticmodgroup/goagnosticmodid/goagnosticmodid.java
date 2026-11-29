@@ -108,7 +108,7 @@ public class goagnosticmodid
 
     @SubscribeEvent 
     public void onTick(ServerTickEvent event) {
-        if (event.phase == TickEvent.Phase.END) {
+        if (event.phase == TickEvent.Phase.START) {
             goAgnosticMod.serverTick();
         }
     }
