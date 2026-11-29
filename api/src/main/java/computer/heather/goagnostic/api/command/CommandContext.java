@@ -47,6 +47,10 @@ public class CommandContext {
                 "Input string:", args);
         }
 
+        if (reader.canRead()) {
+            throw new ParseException("Parsed arguments did not consume all input.", "Input string:", args, "Leftover input:", reader.readAll());
+        }
+
         HashMap<String, Object> finalArgs = new HashMap<>();
         for (int i=0;i<arguments.length;i++) {
             finalArgs.put(arguments[i].name(), parsedArgs.get(i));
