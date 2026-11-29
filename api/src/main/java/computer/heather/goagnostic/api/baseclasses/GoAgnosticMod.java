@@ -42,9 +42,8 @@ public class GoAgnosticMod {
     }
 
     private static void setInstance(GoAgnosticMod instance) throws Exception {
-        if (instance != null) INSTANCE = instance;
-        //Disabled for now, POSSIBLY forever
-        //else throw new Exception("Cannot set GoAgnosticMod instance multiple times!");
+        if (INSTANCE == null) INSTANCE = instance;
+        //Not throwing error and instead silently ignoring - as on integrated servers this gets called twice and either can be used.
     }
 
     public GoAgnosticMod(String modName, String modId, Logger logger) throws Exception {
