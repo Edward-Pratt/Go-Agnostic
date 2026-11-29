@@ -65,7 +65,7 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
 
             @Override 
             public void sendMessage(ITextComponent component) {
-                joiner.add(component.getFormattedText());
+                joiner.add(component.getUnformattedText());
             }
             
         }, command);
