@@ -5,24 +5,54 @@ import computer.heather.goagnostic.api.util.StringReader;
 import computer.heather.goagnostic.api.util.StringReader.ParseException;
 import computer.heather.goagnostic.api.util.player.Player;
 
+/**
+ * The supported command argument types. Use these with
+ * {@link computer.heather.goagnostic.api.annotations.Command.Argument}.
+ */
 public enum ArgumentType {
 
     //String types
+    /**
+     * A single unquoted word, returned as a String.
+     */
     WORD,
+    /**
+     * The remainder of the input, returned as a String. Must be the last argument.
+     */
     GREEDY_STRING,
+    /**
+     * A single word or quoted string, returned as a String.
+     */
     QUOTABLE_STRING,
 
     //Int
+    /**
+     * A signed 32-bit integer, returned as an Integer.
+     */
     INTEGER,
 
     //Player
+    /**
+     * A single online {@link Player}. Older targets accept an exact username or UUID;
+     * Brigadier targets also support single-player selectors such as <code>@p</code>.
+     */
     PLAYER,
 
     //Boolean
+    /**
+     * A boolean value (true or false), returned as a Boolean.
+     */
     BOOLEAN;
 
     //What else do we need?
 
+    /**
+     * Parse this argument type using Go!Agnostic's own parser rather than Brigadier.
+     * The reader is advanced as input is consumed. Player parsing requires access to the server.
+     * @param reader the reader to parse from, positioned at the argument.
+     * @return the parsed value of the Java type described by this constant.
+     * @throws ParseException For when a value cannot be parsed into the expected type.
+     */
     public Object parse(StringReader reader) throws ParseException {
 
         switch(this) {

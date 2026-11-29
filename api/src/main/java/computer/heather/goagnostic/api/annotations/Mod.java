@@ -3,29 +3,78 @@ package computer.heather.goagnostic.api.annotations;
 import java.lang.annotation.Target;
 import java.lang.annotation.ElementType;
 
+/**
+ * Declare the mod's metadata and build targets. Use this on exactly one class extending
+ * {@link computer.heather.goagnostic.api.baseclasses.GoAgnosticMod}.
+ * The class must provide a public constructor accepting two Strings (mod name and ID) followed by a
+ * {@link computer.heather.goagnostic.api.baseclasses.GoAgnosticMod.Logger}.
+ */
 @Target(ElementType.TYPE)
 public @interface Mod {
     
 
+    /**
+     * @return the mod ID, which must meet the requirements of all selected targets.
+     */
     String modid();
+    /**
+     * @return the display name of the mod.
+     */
     String modName();
+    /**
+     * @return the mod version. This may differ from the Gradle project's version.
+     */
     String version();
+    /**
+     * @return the mod group, following Java package naming conventions as it's used in generated classes and modloader metadata.
+     */
     String group();
+    /**
+     * @return the mod authors, or an empty array if unspecified.
+     */
     String[] authors() default {};
+    /**
+     * @return the mod description, or an empty string if unspecified.
+     */
     String description() default "";
+    /**
+     * @return the mod licence. Defaults to ARR (All Rights Reserved).
+     */
     String license() default "ARR";
 
+    /**
+     * @return the targets to generate a mod jar for.
+     */
     Target[] targets();
     
 
 
+    /**
+     * Minecraft and modloader combinations to build for.
+     */
     public static enum Target {
+        /**
+         * NeoForge 1.21.
+         */
         NEO_1_21,
+        /**
+         * Forge 1.16.
+         */
         FORGE_1_16,
+        /**
+         * Forge 1.12.
+         */
         FORGE_1_12,
+        /**
+         * Forge 1.7.10.
+         */
         FORGE_1_7_10;
 
 
+        /**
+         * Internal! Not intended for use by mod authors.
+         * @return the name used to locate this target's implementation.
+         */
         public String getImplName() {
             switch (this) {
 
@@ -44,6 +93,10 @@ public @interface Mod {
             }
         }
 
+        /**
+         * Internal! Not intended for use by mod authors.
+         * @return the paths of metadata templates to generate for this target.
+         */
         public String[] getModTextTemplatePaths() {
             switch (this) {
 
@@ -61,6 +114,10 @@ public @interface Mod {
             }
         }
 
+        /**
+         * Internal! Not intended for use by mod authors.
+         * @return the additional implementation classes required by this target.
+         */
         public String[] getExtraClasses() {
             switch (this) {
                 case FORGE_1_12: 

@@ -6,6 +6,11 @@ import java.util.function.Supplier;
 import computer.heather.goagnostic.api.util.player.Player;
 import computer.heather.goagnostic.api.util.server.Server;
 
+/**
+ * Base class for a Go!Agnostic mod. Annotate your subclass with
+ * {@link computer.heather.goagnostic.api.annotations.Mod} and override the event methods you need.
+ * The default event methods do nothing.
+ */
 public class GoAgnosticMod {
 
     /*
@@ -26,8 +31,17 @@ public class GoAgnosticMod {
     */
     
 
+    /**
+     * The mod's display name.
+     */
     public final String MOD_NAME;
+    /**
+     * The mod's ID.
+     */
     public final String MOD_ID;
+    /**
+     * The logger provided by the target modloader.
+     */
     public final Logger LOGGER;
 
     private Supplier<Server> serverSupplier;
@@ -37,6 +51,9 @@ public class GoAgnosticMod {
 
     //Instance shenanigans to let the mod instance be accessible anywhere.
     //Instance can only ever be set once!
+    /**
+     * @return the singleton mod instance, or null before it has been constructed.
+     */
     public static GoAgnosticMod getInstance() {
         return INSTANCE;
     }
@@ -46,6 +63,14 @@ public class GoAgnosticMod {
         //Not throwing error and instead silently ignoring - as on integrated servers this gets called twice and either can be used.
     }
 
+    /**
+     * Construct the mod. Go!Agnostic supplies these values when instantiating your subclass.
+     * Don't construct additional mod instances yourself.
+     * @param modName the mod's display name.
+     * @param modId the mod's ID.
+     * @param logger the logger provided by Go!Agnostic.
+     * @throws Exception if initialisation fails.
+     */
     public GoAgnosticMod(String modName, String modId, Logger logger) throws Exception {
         MOD_NAME = modName;
         MOD_ID = modId;
@@ -59,35 +84,64 @@ public class GoAgnosticMod {
     What even counts as lifecycle for this? Do tick events count?
     */
 
+    /**
+     * Called when a server starts loading.
+     */
     public void onServerStarting() {
         // Default implementation does nothing
     }
 
+    /**
+     * Called once the server has started.
+     */
     public void onServerStarted() {
         // Default implementation does nothing
     }
 
+    /**
+     * Called when the server is stopping.
+     */
     public void onServerStopping() {
         // Default implementation does nothing
     }
 
+    /**
+     * Called at the start of each server tick.
+     */
     public void serverTick() {
         //Again, default implementation does nothing
     }
 
+    /**
+     * Called when a player joins the server.
+     * @param player the player joining.
+     */
     public void playerJoin(Player player) {
         //last comment of this type
     }
     
+    /**
+     * Called when a player leaves the server.
+     * @param player the player leaving.
+     */
     public void playerLeave(Player player) {
         
     }
 
 
+    /**
+     * Obtain the server interface at any time. Individual server methods may not be safe outside an active
+     * server lifecycle; behaviour in that case depends on the target.
+     * @return the server interface.
+     */
     public final Server getServer() {
         return serverSupplier.get();
     }
 
+    /**
+     * Internal! Not intended for use by mod authors. Set the supplier used by {@link #getServer()}.
+     * @param supplier the supplier of server interfaces.
+     */
     public final void internal_setServerSupplier(Supplier<Server> supplier) {
         this.serverSupplier = supplier;
     }
@@ -95,8 +149,17 @@ public class GoAgnosticMod {
 
     //Logger class, this is a good spot for it I think
 
+    /**
+     * A simple logger mapped to the target modloader's logging system. You can also supply your own logging functions.
+     */
     public static final class Logger {
 
+        /**
+         * Construct a logger using the supplied logging functions.
+         * @param info the info logging function.
+         * @param warn the warning logging function.
+         * @param error the error logging function.
+         */
         public Logger(Consumer<String> info, Consumer<String> warn, Consumer<String> error) {
             this.info = info;
             this.warn = warn;
@@ -107,14 +170,26 @@ public class GoAgnosticMod {
         private final Consumer<String> warn;
         private final Consumer<String> error;
 
+        /**
+         * Log an informational message.
+         * @param message the message to log.
+         */
         public void info(String message) {
             info.accept(message);
         }
 
+        /**
+         * Log a warning.
+         * @param message the message to log.
+         */
         public void warn(String message) {
             warn.accept(message);
         }
 
+        /**
+         * Log an error.
+         * @param message the message to log.
+         */
         public void error(String message) {
             error.accept(message);
         }
