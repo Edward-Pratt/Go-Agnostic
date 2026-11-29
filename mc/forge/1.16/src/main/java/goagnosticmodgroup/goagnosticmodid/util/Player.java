@@ -34,7 +34,7 @@ public class Player implements computer.heather.goagnostic.api.util.player.Playe
 
     @Override
     public int getZ() {
-        return playerEntity.blockPosition().getY();
+        return playerEntity.blockPosition().getZ();
     }
 
     @Override
