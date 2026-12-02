@@ -1,6 +1,10 @@
 package computer.heather.goagnostic.api.annotations;
 
 import java.lang.annotation.Target;
+
+import computer.heather.goagnostic.api.util.enums.MCVersion;
+import computer.heather.goagnostic.api.util.enums.Modloader;
+
 import java.lang.annotation.ElementType;
 
 /**
@@ -123,6 +127,38 @@ public @interface Mod {
                 case FORGE_1_12: 
                 case FORGE_1_7_10: return new String[]{"/util/GACommandBase"};
                 default : return new String[] {};
+            }
+        }
+
+
+        public MCVersion getMCVersion() {
+            switch (this) {
+                case NEO_1_21:
+                    return MCVersion.v1_21;
+                case FORGE_1_16:
+                    return MCVersion.v1_16;
+                case FORGE_1_12:
+                    return MCVersion.v1_12;
+                case FORGE_1_7_10:
+                    return MCVersion.v1_7_10;
+
+                default:
+                    throw new IllegalArgumentException("Unknown target: " + this);
+            }
+        }
+
+        public Modloader getModloader() {
+            switch (this) {
+                case NEO_1_21:
+                    return Modloader.NEOFORGE;
+                    
+                case FORGE_1_16:
+                case FORGE_1_12:
+                case FORGE_1_7_10:
+                    return Modloader.FORGE;
+
+                default:
+                    throw new IllegalArgumentException("Unknown target: " + this);
             }
         }
     }
