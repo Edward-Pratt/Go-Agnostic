@@ -5,3 +5,13 @@ goagnosticmodversion
 goagnosticmodgroup
 goagnosticmodauthors
 goagnosticmoddescription
+goagnosticcommandname
+goagnosticcommandclassname
+GoAgnosticModPlaceholder
+EXECUTEOWNER
+EXECUTEFUNC
+REQUIREOWNER
+REQUIREFUNC
+COMMANDNAME
+SUBCOMMANDNAME
+ARGNAME
