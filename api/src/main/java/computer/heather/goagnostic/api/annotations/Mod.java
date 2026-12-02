@@ -131,6 +131,9 @@ public @interface Mod {
         }
 
 
+        /**
+         * @return the Minecraft version represented by this target.
+         */
         public MCVersion getMCVersion() {
             switch (this) {
                 case NEO_1_21:
@@ -147,6 +150,9 @@ public @interface Mod {
             }
         }
 
+        /**
+         * @return the modloader represented by this target.
+         */
         public Modloader getModloader() {
             switch (this) {
                 case NEO_1_21:
