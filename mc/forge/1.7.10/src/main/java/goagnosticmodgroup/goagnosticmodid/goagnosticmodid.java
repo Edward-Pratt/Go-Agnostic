@@ -8,6 +8,7 @@ import net.minecraft.world.WorldServer;
 
 import org.apache.logging.log4j.Logger;
 
+import computer.heather.goagnostic.api.annotations.Mod.Target;
 import computer.heather.goagnostic.api.baseclasses.GoAgnosticMod;
 import computer.heather.goagnostic.api.util.placeholders.GoAgnosticModPlaceholder;
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -58,6 +59,7 @@ public class goagnosticmodid
         //Reflection's ugly. But this is the only way to instantiate the user mod class without knowing its name at compile time. This class does need to be compilable.
         Constructor<?> constructor = goAgnosticModClass.getDeclaredConstructor(String.class, String.class, GoAgnosticMod.Logger.class);
         goAgnosticMod = (GoAgnosticMod) constructor.newInstance(MOD_NAME, MOD_ID, new GoAgnosticMod.Logger(LOGGER::info, LOGGER::warn, LOGGER::error));
+        goAgnosticMod.internal_setTarget(Target.FORGE_1_7_10);
         goAgnosticMod.internal_setServerSupplier(() -> new Server());
         LOGGER.info("Go!Agnostic Mod {} ({}) has been initialized.", MOD_NAME, MOD_ID);
     }

@@ -7,6 +7,7 @@ import java.lang.reflect.InvocationTargetException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import computer.heather.goagnostic.api.annotations.Mod.Target;
 import computer.heather.goagnostic.api.baseclasses.GoAgnosticMod;
 import computer.heather.goagnostic.api.util.placeholders.GoAgnosticModPlaceholder;
 import goagnosticmodgroup.goagnosticmodid.util.Player;
@@ -49,6 +50,7 @@ public class goagnosticmodid
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(new ChatHandler());
         goAgnosticMod.internal_setServerSupplier(() -> new Server());
+        goAgnosticMod.internal_setTarget(Target.FORGE_1_16);
     }
 
     @SubscribeEvent
