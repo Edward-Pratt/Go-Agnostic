@@ -30,14 +30,14 @@ This is still very much work in progress.
 | 1.18.2 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.18.1 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.18 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.16.5 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.16.4 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.16.3 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.16.2 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.16.1 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.16 | ⬜ | ⬜ | ✅ | ⬜ | |
+| 1.16.5 | ✅ | ⬜ | ⬜ | ⬜ | |
+| 1.16.4 | ✅ | ⬜ | ⬜ | ⬜ | |
+| 1.16.3 | ✅ | ⬜ | ⬜ | ⬜ | |
+| 1.16.2 | ✅ | ⬜ | ⬜ | ⬜ | |
+| 1.16.1 | ✅ | ⬜ | ⬜ | ⬜ | |
+| 1.16 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.12.2 | ✅ | ⬜ | ⬜ | ⬜ | |
-| 1.7.10 | ⬜ | ⬜ | ✅ | ⬜ | |
+| 1.7.10 | ✅ | ⬜ | ⬜ | ⬜ | |
 
 </details>
 
@@ -103,17 +103,29 @@ This is still very much work in progress.
 
 # Usage and Features
 
-`tests` contains a test of every single Minecraft-related feature Go!Agnostic offers.
+`tests` contains a test mod demonstrating many of Go!Agnostic's features, though it doesn't cover everything yet.
 
 Later down the line, I will migrate many mods to it. Advanced Backups, Server Started!, Polychat3 and ModpackInfo will be linked here when they use Go!Agnostic.
 
 Currently supported features:
-- Lifecycle events
-- Tick events
+- Server starting, started and stopping events, and server tick events
 - Player join / leave events and playerlist
-- Commands, including permissions, arguments and subcommands
-- Running server commands and retrieving their results
-- Chat interaction, including listening to and blocking chat messages, and sending system messages
+- Basic player interaction, including usernames, UUIDs, block coordinates, crouching state, permission levels and sending messages directly to players
+- Server interaction, including checking if the server is dedicated or integrated, and accessing the current world's directory
+- Commands, including permission checks, typed arguments and nested subcommands
+- Interacting with command sources, including checking whether they're a player, checking their permission level and sending them messages
+- Running server commands and retrieving their output and reported success
+- Chat interaction, including listening to and blocking chat messages, and sending system messages (editing existing chat messages isn't supported)
+- Legacy chat colours and formatting
+- Access to the current build target, including Minecraft version and modloader
+- Logging via the target's logging system
+- String parsing utilities for custom parsing
+
+Build features:
+- Declare mod metadata and select build targets via the `@Mod` annotation
+- Automatically generate a separate mod jar for each selected target, including the necessary modloader metadata and implementation
+- Bundle and relocate Go!Agnostic's API in each mod jar to avoid conflicts with other mods using it
+- Gradle Shadow plugin support
 
 Planned features: 
 - Basic networking
