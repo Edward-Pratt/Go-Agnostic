@@ -23,7 +23,8 @@ jobs:
 
           A target should only be considered fully supported once it provides feature parity with the existing targets. Not every target will implement these in the same way, but the behaviour exposed through Go!Agnostic should remain consistent.
 
-          ### Target definition
+          <details>
+          <summary>Target definition</summary>
 
           - [ ] Add the target to `Mod.Target`.
           - [ ] Give the target a unique implementation name in the form used by the template system, e.g. `neoforge-1.21`.
@@ -35,7 +36,10 @@ jobs:
           - [ ] Define any additional target implementation classes which aren't part of the common template class set.
           - [ ] Add the target to `CommandGen.getCommandGen()` using an existing command generator where possible, or provide a target-specific generator where necessary.
 
-          ### Target template project
+          </details>
+
+          <details>
+          <summary>Target template project</summary>
 
           - [ ] Add a compilable target project under `mc/<loader>/<version>`.
           - [ ] Configure the target's Minecraft/modloader development environment.
@@ -46,7 +50,10 @@ jobs:
           - [ ] Provide any access transformers or equivalent target-specific resources required by the implementation.
           - [ ] Verify the template JAR is picked up and bundled by the API's `processResources` task.
 
-          ### Mod bootstrap
+          </details>
+
+          <details>
+          <summary>Mod bootstrap</summary>
 
           - [ ] Provide the generated target mod entrypoint.
           - [ ] Use the `goagnosticmodgroup`, `goagnosticmodid`, `goagnosticmodname` and `goagnosticmodversion` placeholders where applicable so the annotation processor can remap the template.
@@ -57,7 +64,10 @@ jobs:
           - [ ] Provide the target's `Server` implementation using `internal_setServerSupplier()`.
           - [ ] Keep a reference to the currently running native server where required by the target implementation.
 
-          ### Lifecycle and events
+          </details>
+
+          <details>
+          <summary>Lifecycle and events</summary>
 
           - [ ] Call `onServerStarting()` when the server starts loading.
           - [ ] Make the native server available before `onServerStarting()` is called.
@@ -69,7 +79,10 @@ jobs:
           - [ ] Ensure events work on dedicated servers.
           - [ ] Ensure the implementation behaves correctly on integrated servers where the target supports them.
 
-          ### Player implementation
+          </details>
+
+          <details>
+          <summary>Player implementation</summary>
 
           - [ ] Provide a target implementation of `computer.heather.goagnostic.api.util.player.Player`.
           - [ ] Return the player's username from `getName()`.
@@ -82,7 +95,10 @@ jobs:
           - [ ] Return the highest permission level the player has, from 0 to 4, from `permissionLevel()`.
           - [ ] Ensure player wrappers can be created for join/leave events, chat events, command sources and the server player list.
 
-          ### Server implementation
+          </details>
+
+          <details>
+          <summary>Server implementation</summary>
 
           - [ ] Provide a target implementation of `computer.heather.goagnostic.api.util.server.Server`.
           - [ ] Return permission level 4 from `permissionLevel()`.
@@ -99,7 +115,10 @@ jobs:
           - [ ] Ensure the command execution source has permission to run privileged commands.
           - [ ] Don't rely on a particular execution position for server-run commands.
 
-          ### Commands
+          </details>
+
+          <details>
+          <summary>Commands</summary>
 
           - [ ] Register generated root commands using the target's command registration mechanism.
           - [ ] Support command execution from players.
@@ -124,7 +143,10 @@ jobs:
           - [ ] Ensure greedy strings consume the remainder of the command.
           - [ ] Ensure generated argument values are available through `CommandContext.getArgument()` under their declared names.
 
-          ### Command generation
+          </details>
+
+          <details>
+          <summary>Command generation</summary>
 
           - [ ] Provide a compilable generated-command template class.
           - [ ] Provide the target-specific command registration glue required by that template.
@@ -138,7 +160,10 @@ jobs:
           - [ ] If commands need additional runtime helper classes, include them in the target's extra template classes.
           - [ ] If command registration requires post-processing after all commands have been discovered, register and implement the required annotation-processor finalisation task.
 
-          ### Chat
+          </details>
+
+          <details>
+          <summary>Chat</summary>
 
           - [ ] Register the target chat event listener.
           - [ ] Only pass player-authored public chat to `ChatManager.internal_onChat()`.
@@ -150,7 +175,10 @@ jobs:
           - [ ] Broadcast `ChatManager.sendSystemMessage()` messages to all currently connected players.
           - [ ] Account for signed-chat behaviour on versions where it exists; blocking and replacing with a system message must remain possible.
 
-          ### Template classes and generated output
+          </details>
+
+          <details>
+          <summary>Template classes and generated output</summary>
 
           - [ ] Provide the target `Player` template class.
           - [ ] Provide the target `Server` template class.
@@ -164,7 +192,10 @@ jobs:
           - [ ] Ensure the user's mod class replaces `GoAgnosticModPlaceholder` in the generated entrypoint.
           - [ ] Verify the generated target output contains the remapped classes rather than the `goagnosticmod*` placeholder names.
 
-          ### Mod metadata and resources
+          </details>
+
+          <details>
+          <summary>Mod metadata and resources</summary>
 
           - [ ] Provide the target's required modloader metadata file(s).
           - [ ] Use Go!Agnostic placeholders for mod ID, name, version, authors, description and licence where supported by the target format.
@@ -174,7 +205,10 @@ jobs:
           - [ ] Ensure every required metadata/resource file is returned by `Target.getModTextTemplatePaths()` or otherwise included by the generation pipeline.
           - [ ] Verify metadata generation works when authors or description are left at their defaults.
 
-          ### Final JAR generation
+          </details>
+
+          <details>
+          <summary>Final JAR generation</summary>
 
           - [ ] Ensure selecting the new target causes its implementation name to be written to `targets.txt`.
           - [ ] Ensure `GoAgnosticFinalise` creates a separate JAR for the target.
@@ -183,7 +217,10 @@ jobs:
           - [ ] Verify user classes, generated classes and bundled API classes all reference the relocated API after remapping.
           - [ ] Verify the final JAR contains no unresolved `goagnosticmodgroup`, `goagnosticmodid`, `goagnosticmodname`, `goagnosticmodversion` or `GoAgnosticModPlaceholder` references.
 
-          ### Feature-parity testing
+          </details>
+
+          <details>
+          <summary>Feature-parity testing</summary>
 
           - [ ] Add the target to the targets used by the Go!Agnostic test mod.
           - [ ] Build the target template project successfully.
@@ -225,9 +262,14 @@ jobs:
           - [ ] Test on a dedicated server.
           - [ ] Test on an integrated server where the target supports one.
 
-          ### Documentation
+          </details>
+
+          <details>
+          <summary>Documentation</summary>
 
           - [ ] Add the target to the README version-support table.
           - [ ] Mark it as fully supported only after every applicable feature-parity item above has been verified.
           - [ ] Document any unavoidable target-specific differences or limitations rather than silently treating them as equivalent.
+
+          </details>
           CHECKLIST
