@@ -3,6 +3,7 @@ package computer.heather.goagnostic.api.baseclasses;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
+import computer.heather.goagnostic.api.annotations.Mod;
 import computer.heather.goagnostic.api.util.player.Player;
 import computer.heather.goagnostic.api.util.server.Server;
 
@@ -40,9 +41,11 @@ public class GoAgnosticMod {
      */
     public final String MOD_ID;
     /**
-     * The logger provided by the target modloader.
+     * The logger provided by the target adapter.
      */
     public final Logger LOGGER;
+
+    private Mod.Target target;
 
     private Supplier<Server> serverSupplier;
 
@@ -129,6 +132,11 @@ public class GoAgnosticMod {
     }
 
 
+    public final Mod.Target getTarget() {
+        return target;
+    }
+
+
     /**
      * Obtain the server interface at any time. Individual server methods may not be safe outside an active
      * server lifecycle; behaviour in that case depends on the target.
@@ -136,6 +144,10 @@ public class GoAgnosticMod {
      */
     public final Server getServer() {
         return serverSupplier.get();
+    }
+
+    public final void internal_setTarget(Mod.Target target) {
+        this.target = target;
     }
 
     /**
