@@ -132,6 +132,11 @@ public class GoAgnosticMod {
     }
 
 
+    /**
+     * Obtain the target this instance of the mod is running on, rather than all targets it was built for.
+     * This is set after your mod's constructor has completed, so don't use it in your constructor!
+     * @return the current target, or null before it has been set.
+     */
     public final Mod.Target getTarget() {
         return target;
     }
@@ -146,6 +151,10 @@ public class GoAgnosticMod {
         return serverSupplier.get();
     }
 
+    /**
+     * Internal! Not intended for use by mod authors. Set the target returned by {@link #getTarget()}.
+     * @param target the target this instance of the mod is running on.
+     */
     public final void internal_setTarget(Mod.Target target) {
         this.target = target;
     }
