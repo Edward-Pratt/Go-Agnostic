@@ -15,6 +15,7 @@ import computer.heather.goagnostic.api.command.CommandContext;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.selector.EntitySelector;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -51,10 +52,10 @@ public class CommandHandler implements Command<CommandSourceStack> {
         CommandContext ctx;
         if (source.isPlayer()) {
             Player player = new Player(source.getPlayer());
-            ctx = new CommandContext(player, args);
+            ctx = new CommandContext(player, args, player::sendMessage);
         }
         else {
-            ctx = new CommandContext(new Server(), args); //TODO!
+            ctx = new CommandContext(new Server(), args, (msg) -> source.sendSuccess(() -> Component.literal(msg), false)); 
         }
 
         runner.accept(ctx);
@@ -76,10 +77,10 @@ public class CommandHandler implements Command<CommandSourceStack> {
             CommandContext ctx;
             if (source.isPlayer()) {
                 Player player = new Player(source.getPlayer());
-                ctx = new CommandContext(player, null);
+                ctx = new CommandContext(player, null, player::sendMessage);
             }
             else {
-                ctx = new CommandContext(new Server(), null); //TODO!
+                ctx = new CommandContext(new Server(), null, (msg) -> source.sendSuccess(() -> Component.literal(msg), false));  
             }
             return checker.apply(ctx).booleanValue();
         }

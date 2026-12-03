@@ -23,10 +23,10 @@ public class CommandHandler {
                 CommandContext ctx;
                 if (sender instanceof EntityPlayer) {
                     Player player = new Player((EntityPlayer) sender);
-                    ctx = new CommandContext(player, null);
+                    ctx = new CommandContext(player, null, player::sendMessage);
                 }
                 else {
-                    ctx = new CommandContext(new Server(), null); //TODO!
+                    ctx = new CommandContext(new Server(), null, (msg) -> sender.addChatMessage(new ChatComponentText(msg)));
                 }
                 return checker.apply(ctx);
  
@@ -61,10 +61,10 @@ public class CommandHandler {
 
             if (sender instanceof EntityPlayer) {
                 Player player = new Player((EntityPlayer) sender);
-                ctx = CommandContext.create(player, String.join(" ", args), arguments);
+                ctx = CommandContext.create(player, String.join(" ", args), arguments, player::sendMessage);
             }
             else {
-                ctx = CommandContext.create(new Server(), String.join(" ", args), arguments);
+                ctx = CommandContext.create(new Server(), String.join(" ", args), arguments, (msg) -> sender.addChatMessage(new ChatComponentText(msg)));
             }
             method.invoke(null, ctx);
         } catch (Exception e) {
