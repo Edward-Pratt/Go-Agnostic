@@ -135,7 +135,7 @@ public class GoAgnosticMod {
     /**
      * Obtain the target this instance of the mod is running on, rather than all targets it was built for.
      * This is set after your mod's constructor has completed, so don't use it in your constructor!
-     * @return the current target, or null before it has been set.
+     * @return the current concrete target, or null before it has been set. Sentinel selectors are never returned.
      */
     public final Mod.Target getTarget() {
         return target;
