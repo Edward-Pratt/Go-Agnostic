@@ -124,7 +124,7 @@ Build features:
 
 Planned features: 
 - Basic networking
-- Deeper server interaction (such as modlist, save control, etc)
+- Deeper server interaction (such as access to the mod list)
 - Toasts (1.12+)
 - Basic client-side events
 - Basic GUI API
