@@ -29,6 +29,7 @@ public class CommandContext {
      * Construct a context manually.
      * @param source the command source.
      * @param args the arguments by name, or null for a requirement check.
+     * @param messager the callback used by {@link #sendMessage(String)}.
      */
     public CommandContext(CommandSource source, Map<String, Object> args, Consumer<String> messager) {
         this.source = source;
@@ -37,8 +38,12 @@ public class CommandContext {
     }
 
     
-    //send a message to the source, irrespective of what source it is. 
-    //Where possible prefer this over CommandSource#sendMessage as it works better with non-server, non-player sources!
+    /**
+     * Send a message using this context's message callback.
+     * Contexts supplied by Go!Agnostic route this to the original command source, including
+     * non-player sources represented by the server in {@link #source}.
+     * @param message the message to send.
+     */
     public void sendMessage(String message) {
         messager.accept(message);
     }
@@ -69,6 +74,7 @@ public class CommandContext {
      * @param source the command source.
      * @param args the argument string, excluding the command name.
      * @param arguments the expected arguments in order.
+     * @param messager the callback used by {@link #sendMessage(String)}.
      * @return the context containing the parsed arguments.
      * @throws ParseException For when the arguments cannot be parsed as specified.
      */

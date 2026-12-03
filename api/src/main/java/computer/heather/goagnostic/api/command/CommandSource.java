@@ -12,7 +12,9 @@ public interface CommandSource {
     public boolean isPlayer();
 
     /**
-     * Send a message to this source, either the player or the server console.
+     * Send a message to this represented source, either the player or the server console.
+     * When replying to a command, prefer {@link CommandContext#sendMessage(String)} so non-player
+     * sources represented by the server still receive the response directly.
      * @param message the message to send.
      */
     public void sendMessage(String message);
