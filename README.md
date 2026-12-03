@@ -100,8 +100,6 @@ This is still very much work in progress.
 
 `tests` contains a test mod demonstrating many of Go!Agnostic's features, though it doesn't cover everything yet.
 
-Later down the line, I will migrate many mods to it. Advanced Backups, Server Started!, Polychat3 and ModpackInfo will be linked here when they use Go!Agnostic.
-
 Currently supported features:
 - Server starting, started and stopping events, and server tick events
 - Player join / leave events and playerlist
@@ -133,3 +131,9 @@ Planned features:
 Got a request for a version or feature to support? Let me know!
 
 More extensive documentation to come!
+
+# Mods using Go!Agnostic
+
+- [Polychat3](https://github.com/ModdedMinecraftClub/polychat3)
+
+I'll link Advanced Backups, Server Started! and ModpackInfo here when they use Go!Agnostic.
