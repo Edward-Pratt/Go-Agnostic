@@ -2,7 +2,7 @@
 
 A library to make it easy to support multiple Minecraft versions with a single mod.
 
-***This is designed for utility mods, not content mods. The likes of indepth GUIs, TEs, etc will never be supported.*** (though I may consider a way to have SOME sort of gui)
+***This is designed for utility mods, not content mods. The likes of indepth TEs, fluid control and transfer APIs will likely never be supported.***
 
 This is still very much work in progress.
 
