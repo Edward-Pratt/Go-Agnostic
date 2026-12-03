@@ -40,6 +40,40 @@ public class NestedCommands {
 
         }
 
+        //Officially, this is unsupported
+        //But it appears to work.
+        @Executes
+        public static void run(CommandContext ctx) {
+            ctx.source.sendMessage("hehehehehe");
+        }
+
+    }
+
+    @Command(name = "two")
+    public static class two {
+
+
+        @Command(name="blue")
+        public static class blue {
+
+            @Argument(name="text", type = ArgumentType.GREEDY_STRING)
+            @Executes
+            public static void run(CommandContext ctx) {
+                
+                String text = ctx.getArgument("text");
+                ctx.source.sendMessage(Colour.BLUE + text);
+            }
+
+        }
+
+        //and this is VERY unsupported.
+        @Argument(name = "text", type = ArgumentType.GREEDY_STRING)
+        @Executes 
+        public static void run(CommandContext ctx) {
+            String text = ctx.getArgument("text");
+            ctx.source.sendMessage(Colour.BLUE + text);
+        }
+
     }
 
 
