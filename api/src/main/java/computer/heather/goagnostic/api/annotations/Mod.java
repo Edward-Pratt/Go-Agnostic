@@ -47,7 +47,9 @@ public @interface Mod {
     String license() default "ARR";
 
     /**
-     * @return the targets to generate a mod jar for.
+     * @return the concrete targets to generate a mod jar for, or sentinel selectors for groups of targets.
+     *         {@link Target#ALL} must be used on its own. Loader-specific sentinel selectors may be combined
+     *         with each other, but sentinel selectors cannot be combined with concrete targets.
      */
     Target[] targets();
     
@@ -55,19 +57,26 @@ public @interface Mod {
 
     /**
      * Minecraft and modloader combinations to build for.
+     * Sentinel values select groups of concrete targets at build time and are never used as runtime targets.
      */
     public static enum Target {
 
-        //These are sentinel values! Explicitly CANNOT be combined with anything that's not a sentinel. Never used in runtime!
-        //ALL can't be combined with anything else.
-
+        /**
+         * Select all concrete build targets. Cannot be combined with any other target.
+         */
         ALL,
+        /**
+         * Select all Fabric build targets.
+         */
         FABRIC_ALL,
+        /**
+         * Select all Forge build targets.
+         */
         FORGE_ALL,
+        /**
+         * Select all NeoForge build targets.
+         */
         NEO_ALL,
-
-
-        //The rest are standard target values.
 
         /**
          * NeoForge 1.21.
@@ -90,6 +99,7 @@ public @interface Mod {
         /**
          * Internal! Not intended for use by mod authors.
          * @return the name used to locate this target's implementation.
+         * @throws IllegalArgumentException if this is a sentinel target selector.
          */
         public String getImplName() {
             switch (this) {
@@ -112,6 +122,7 @@ public @interface Mod {
         /**
          * Internal! Not intended for use by mod authors.
          * @return the paths of metadata templates to generate for this target.
+         * @throws IllegalArgumentException if this is a sentinel target selector.
          */
         public String[] getModTextTemplatePaths() {
             switch (this) {
@@ -132,7 +143,7 @@ public @interface Mod {
 
         /**
          * Internal! Not intended for use by mod authors.
-         * @return the additional implementation classes required by this target.
+         * @return the additional implementation classes required by this target, or an empty array if none are required.
          */
         public String[] getExtraClasses() {
             switch (this) {
@@ -142,6 +153,10 @@ public @interface Mod {
             }
         }
 
+        /**
+         * Check whether this is a build-target selector rather than a concrete target.
+         * @return whether this is a sentinel target selector.
+         */
         public boolean isSentinel() {
             switch(this) {
                 case ALL:
@@ -155,6 +170,7 @@ public @interface Mod {
 
         /**
          * @return the Minecraft version represented by this target.
+         * @throws IllegalArgumentException if this is a sentinel target selector.
          */
         public MCVersion getMCVersion() {
             switch (this) {
@@ -174,6 +190,7 @@ public @interface Mod {
 
         /**
          * @return the modloader represented by this target.
+         * @throws IllegalArgumentException if this is a sentinel target selector.
          */
         public Modloader getModloader() {
             switch (this) {
