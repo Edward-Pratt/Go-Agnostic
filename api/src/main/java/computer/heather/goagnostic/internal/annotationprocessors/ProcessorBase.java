@@ -82,11 +82,11 @@ public class ProcessorBase extends AbstractProcessor {
         Mod mod = modElement.getAnnotation(Mod.class);
         // We need to generate different classes for each target specified in the annotation. We can get the targets from the annotation's values.
         
-        //Sentinel values are now a thing, so we support them here.
+        //Expand sentinel values into the concrete targets they represent.
         ArrayList<Mod.Target> targets = new ArrayList<>();
         Mod.Target[] declaredTargets = mod.targets();
 
-        //Boolean and sentinel targets cannot be combined!
+        //Concrete and sentinel targets cannot be combined!
         boolean sentinel = false;
         boolean real = false;
 
@@ -112,7 +112,7 @@ public class ProcessorBase extends AbstractProcessor {
 
 
 
-        //And now populate the real targets list
+        //And now populate the concrete targets list
 
         for (Mod.Target declaredTarget : declaredTargets) {
             switch (declaredTarget) {

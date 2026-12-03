@@ -115,7 +115,7 @@ Currently supported features:
 - String parsing utilities for custom parsing
 
 Build features:
-- Declare mod metadata and select build targets via the `@Mod` annotation
+- Declare mod metadata and select individual build targets, all targets, or all targets for a modloader via the `@Mod` annotation
 - Automatically generate a separate mod jar for each selected target, including the necessary modloader metadata and implementation
 - Bundle and relocate Go!Agnostic's API in each mod jar to avoid conflicts with other mods using it
 - Gradle Shadow plugin support
