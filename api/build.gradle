@@ -124,6 +124,7 @@ tasks.withType(JavaCompile).configureEach {
 
 java {
     withJavadocJar()
+    withSourcesJar()
 }
 
 publishing {
