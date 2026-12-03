@@ -154,6 +154,7 @@ public @interface Mod {
         }
 
         /**
+         * Internal! Not intended for use by mod authors.
          * Check whether this is a build-target selector rather than a concrete target.
          * @return whether this is a sentinel target selector.
          */
