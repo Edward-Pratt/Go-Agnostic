@@ -111,7 +111,7 @@ Currently supported features:
 - Interacting with command sources, including checking whether they're a player, checking their permission level and sending them messages
 - Running server commands and retrieving their output and reported success
 - Chat interaction, including listening to and blocking chat messages, and sending system messages (editing existing chat messages isn't supported)
-- Legacy chat colours and formatting
+- Chat colours and formatting
 - Access to the current build target, including Minecraft version and modloader
 - Logging via the target's logging system
 - String parsing utilities for custom parsing
