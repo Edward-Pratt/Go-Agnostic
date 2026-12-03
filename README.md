@@ -2,7 +2,7 @@
 
 A library to make it easy to support multiple Minecraft versions with a single mod.
 
-***This is designed for utility mods, not content mods. The likes of indepth GUIs, TEs, etc will never be supported.*** (though I may consider a way to have SOME sort of gui)
+***This is designed for utility mods, not content mods. The likes of indepth TEs, fluid control and transfer APIs will likely never be supported.***
 
 This is still very much work in progress.
 
@@ -30,14 +30,9 @@ This is still very much work in progress.
 | 1.18.2 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.18.1 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.18 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.16.5 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.16.4 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.16.3 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.16.2 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.16.1 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.16 | ⬜ | ⬜ | ✅ | ⬜ | |
+| 1.16.5 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.12.2 | ✅ | ⬜ | ⬜ | ⬜ | |
-| 1.7.10 | ⬜ | ⬜ | ✅ | ⬜ | |
+| 1.7.10 | ✅ | ⬜ | ⬜ | ⬜ | |
 
 </details>
 
@@ -103,25 +98,42 @@ This is still very much work in progress.
 
 # Usage and Features
 
-`tests` contains a test of every single Minecraft-related feature Go!Agnostic offers.
-
-Later down the line, I will migrate many mods to it. Advanced Backups, Server Started!, Polychat3 and ModpackInfo will be linked here when they use Go!Agnostic.
+`tests` contains a test mod demonstrating many of Go!Agnostic's features, though it doesn't cover everything yet.
 
 Currently supported features:
-- Lifecycle events
-- Tick events
+- Server starting, started and stopping events, and server tick events
 - Player join / leave events and playerlist
-- Commands, including permissions, arguments and subcommands
-- Running server commands and retrieving their results
-- Chat interaction, including listening to and blocking chat messages, and sending system messages
+- Basic player interaction, including usernames, UUIDs, block coordinates, crouching state, permission levels and sending messages directly to players
+- Server interaction, including checking if the server is dedicated or integrated, and accessing the current world's directory
+- Commands, including permission checks, typed arguments and nested subcommands
+- Interacting with command sources, including checking whether they're a player, checking their permission level and sending them messages
+- Running server commands and retrieving their output and reported success
+- Chat interaction, including listening to and blocking chat messages, and sending system messages (editing existing chat messages isn't supported)
+- Chat colours and formatting
+- Access to the current build target, including Minecraft version and modloader
+- Logging via the target's logging system
+- String parsing utilities for custom parsing
+
+Build features:
+- Declare mod metadata and select build targets via the `@Mod` annotation
+- Automatically generate a separate mod jar for each selected target, including the necessary modloader metadata and implementation
+- Bundle and relocate Go!Agnostic's API in each mod jar to avoid conflicts with other mods using it
+- Gradle Shadow plugin support
 
 Planned features: 
 - Basic networking
-- Deeper server interaction (such as modlist, save control, etc)
+- Deeper server interaction (such as access to the mod list)
 - Toasts (1.12+)
-- Some form of basic gui?
+- Basic client-side events
+- Basic GUI API
 - Possibly an extension system
 
 Got a request for a version or feature to support? Let me know!
 
 More extensive documentation to come!
+
+# Mods using Go!Agnostic
+
+- [Polychat3](https://github.com/ModdedMinecraftClub/polychat3)
+
+I'll link Advanced Backups, Server Started! and ModpackInfo here when they use Go!Agnostic.
