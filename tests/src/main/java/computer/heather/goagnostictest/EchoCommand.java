@@ -11,8 +11,8 @@ import computer.heather.goagnostic.api.command.args.ArgumentType;
 import computer.heather.goagnostic.api.util.chat.ChatSymbols.Colour;
 import computer.heather.goagnostic.api.util.player.Player;
 
-@Command(name = "gatest") 
-public class TestGoAgnosticCommand {
+@Command(name = "echo") 
+public class EchoCommand {
 
 
     @Require
@@ -50,29 +50,6 @@ public class TestGoAgnosticCommand {
 
         String rest = ctx.getArgument("rest");
         ctx.source.sendMessage(String.valueOf(rest));
-    }
-
-
-    @Command(name = "red") 
-    public static class Red {
-
-        @Require
-        public static boolean check(CommandContext ctx) {
-            if (ctx.source.isPlayer()) {
-                return !((Player)ctx.source).isCrouching();
-            }
-            return false;
-        }
-
-
-        @Executes
-        @Argument (name = "rest", type = ArgumentType.GREEDY_STRING)
-        public static void run(CommandContext ctx) {
-            String rest = ctx.getArgument("rest");
-            ctx.source.sendMessage(String.valueOf(rest));
-        }
-
-
     }
 
 
