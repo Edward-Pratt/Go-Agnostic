@@ -3,6 +3,7 @@ package computer.heather.goagnostic.api.command;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Consumer;
 
 import computer.heather.goagnostic.api.annotations.Command.Argument;
 import computer.heather.goagnostic.api.util.StringReader;
@@ -22,15 +23,24 @@ public class CommandContext {
      */
     public final CommandSource source;
     private final Map<String, Object> args;
+    private final Consumer<String> messager;
 
     /**
      * Construct a context manually.
      * @param source the command source.
      * @param args the arguments by name, or null for a requirement check.
      */
-    public CommandContext(CommandSource source, Map<String, Object> args) {
+    public CommandContext(CommandSource source, Map<String, Object> args, Consumer<String> messager) {
         this.source = source;
         this.args = args;
+        this.messager = messager;
+    }
+
+    
+    //send a message to the source, irrespective of what source it is. 
+    //Where possible prefer this over CommandSource#sendMessage as it works better with non-server, non-player sources!
+    public void sendMessage(String message) {
+        messager.accept(message);
     }
 
 	/**
@@ -62,7 +72,7 @@ public class CommandContext {
      * @return the context containing the parsed arguments.
      * @throws ParseException For when the arguments cannot be parsed as specified.
      */
-    public static CommandContext create(CommandSource source, String args, Argument[] arguments) throws ParseException {
+    public static CommandContext create(CommandSource source, String args, Argument[] arguments, Consumer<String> messager) throws ParseException {
         StringReader reader = new StringReader(args);
         ArrayList<Object> parsedArgs = new ArrayList<>();
 
@@ -87,7 +97,7 @@ public class CommandContext {
             finalArgs.put(arguments[i].name(), parsedArgs.get(i));
         }
 
-        return new CommandContext(source, finalArgs);
+        return new CommandContext(source, finalArgs, messager);
     }
 
 
