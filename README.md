@@ -126,7 +126,8 @@ Planned features:
 - Basic networking
 - Deeper server interaction (such as modlist, save control, etc)
 - Toasts (1.12+)
-- Some form of basic gui?
+- Basic client-side events
+- Basic GUI API
 - Possibly an extension system
 
 Got a request for a version or feature to support? Let me know!
