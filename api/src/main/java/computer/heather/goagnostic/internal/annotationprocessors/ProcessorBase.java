@@ -23,6 +23,7 @@ import javax.tools.FileObject;
 
 import computer.heather.goagnostic.api.annotations.Command;
 import computer.heather.goagnostic.api.annotations.Mod;
+import computer.heather.goagnostic.api.util.enums.Modloader;
 import computer.heather.goagnostic.internal.util.ModTomlRemapper;
 import computer.heather.goagnostic.internal.util.ProcessorUtils;
 import computer.heather.goagnostic.internal.util.StringUtils;
@@ -80,7 +81,74 @@ public class ProcessorBase extends AbstractProcessor {
         Element modElement = roundEnv.getElementsAnnotatedWith(Mod.class).iterator().next();
         Mod mod = modElement.getAnnotation(Mod.class);
         // We need to generate different classes for each target specified in the annotation. We can get the targets from the annotation's values.
-        Mod.Target[] targets = mod.targets();
+        
+        //Sentinel values are now a thing, so we support them here.
+        ArrayList<Mod.Target> targets = new ArrayList<>();
+        Mod.Target[] declaredTargets = mod.targets();
+
+        //Boolean and sentinel targets cannot be combined!
+        boolean sentinel = false;
+        boolean real = false;
+
+        for (Mod.Target target : declaredTargets) {
+
+            //Sentinel target ALL cannot be combined with any other targets
+            if (target == Mod.Target.ALL && declaredTargets.length > 1) {
+                processingEnv.getMessager().printMessage(Kind.ERROR, "Cannot combine sentinel target 'ALL' with any other targets!");
+                return true;
+            }
+
+            if (target.isSentinel()) {
+                sentinel = true;
+            } else {
+                real = true;
+            }
+        }
+
+        if (real && sentinel) {
+            processingEnv.getMessager().printMessage(Kind.ERROR, "Cannot combine sentinel targets with real targets!");
+            return true;
+        }
+
+
+
+        //And now populate the real targets list
+
+        for (Mod.Target declaredTarget : declaredTargets) {
+            switch (declaredTarget) {
+                case ALL: {
+                    for (Mod.Target target : Mod.Target.values()) {
+                        if (!target.isSentinel()) targets.add(target);
+                    }
+                    break;
+                }
+                case FABRIC_ALL: {
+                    for (Mod.Target target : Mod.Target.values()) {
+                        if (!target.isSentinel() && target.getModloader() == Modloader.FABRIC) targets.add(target);
+                    }
+                    break;
+                }
+                case FORGE_ALL: {
+                    for (Mod.Target target : Mod.Target.values()) {
+                        if (!target.isSentinel() && target.getModloader() == Modloader.FORGE) targets.add(target);
+                    }
+                    break;
+                }
+                case NEO_ALL: {
+                    for (Mod.Target target : Mod.Target.values()) {
+                        if (!target.isSentinel() && target.getModloader() == Modloader.NEOFORGE) targets.add(target);
+                    }
+                    break;
+                }
+                default: {
+                    if (declaredTarget.isSentinel()) {
+                        processingEnv.getMessager().printMessage(Kind.ERROR, "Something went wrong internally! File a bug report with your log and Mod class.");
+                        return true;
+                    }
+                    targets.add(declaredTarget);
+                }
+            }
+        }
         
         //Store a list of target dirs we've outputted to
         ArrayList<String> dirs = new ArrayList<>();

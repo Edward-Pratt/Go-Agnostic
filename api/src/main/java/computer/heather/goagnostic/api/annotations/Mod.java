@@ -57,6 +57,18 @@ public @interface Mod {
      * Minecraft and modloader combinations to build for.
      */
     public static enum Target {
+
+        //These are sentinel values! Explicitly CANNOT be combined with anything that's not a sentinel. Never used in runtime!
+        //ALL can't be combined with anything else.
+
+        ALL,
+        FABRIC_ALL,
+        FORGE_ALL,
+        NEO_ALL,
+
+
+        //The rest are standard target values.
+
         /**
          * NeoForge 1.21.
          */
@@ -130,6 +142,16 @@ public @interface Mod {
             }
         }
 
+        public boolean isSentinel() {
+            switch(this) {
+                case ALL:
+                case FABRIC_ALL:
+                case FORGE_ALL:
+                case NEO_ALL: return true;
+                default: return false;
+            }
+        }
+
 
         /**
          * @return the Minecraft version represented by this target.
@@ -157,7 +179,7 @@ public @interface Mod {
             switch (this) {
                 case NEO_1_21:
                     return Modloader.NEOFORGE;
-                    
+
                 case FORGE_1_16:
                 case FORGE_1_12:
                 case FORGE_1_7_10:
