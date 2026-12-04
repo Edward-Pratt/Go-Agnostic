@@ -34,7 +34,8 @@ public class TestGoAgnosticMod extends GoAgnosticMod {
 
     @Override
     public void onServerStarting() {
-        LOGGER.info("Server is starting! From my test mod!!");
+        LOGGER.info("Server is starting! From my test mod!!" + getServer().isDedicated());
+
     }
 
     @Override
