@@ -26,6 +26,10 @@ public class TestGoAgnosticMod extends GoAgnosticMod {
     public TestGoAgnosticMod(String modName, String modId, GoAgnosticMod.Logger logger) throws Exception {
         super(modName, modId, logger);
         ChatManager.setChatListener(this::onChat);
+
+        logger.info("This is info");
+        logger.warn("This is warn");
+        logger.error("This is error");
     }
 
     @Override
