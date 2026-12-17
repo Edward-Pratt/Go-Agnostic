@@ -118,7 +118,8 @@ public abstract class CommandGen {
             case NEO_1_21:
                 return new BrigadierCommandGens.BASE(target.getImplName());
             
-            //now this is a big test
+            case FORGE_1_18:
+                return new BrigadierCommandGens.BASE(target.getImplName());
             case FORGE_1_16:
                 return new BrigadierCommandGens.BASE(target.getImplName());
             

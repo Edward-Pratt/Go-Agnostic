@@ -82,9 +82,12 @@ public @interface Mod {
          * NeoForge 1.21.
          */
         NEO_1_21,
+
+
         /**
          * Forge 1.16.
          */
+        FORGE_1_18,
         FORGE_1_16,
         /**
          * Forge 1.12.
@@ -111,6 +114,8 @@ public @interface Mod {
                 case NEO_1_21:
                     return "neoforge-1.21";
 
+                case FORGE_1_18:
+                    return "forge-1.18";
                 case FORGE_1_16:
                     return "forge-1.16";
                 case FORGE_1_12:
@@ -138,6 +143,8 @@ public @interface Mod {
                 case NEO_1_21:
                     return new String[]{"META-INF/neoforge.mods.toml"};
 
+                case FORGE_1_18:
+                    return new String[]{"META-INF/mods.toml", "pack.mcmeta"};
                 case FORGE_1_16:
                     return new String[]{"META-INF/mods.toml", "pack.mcmeta"};
                 case FORGE_1_12:
@@ -191,6 +198,8 @@ public @interface Mod {
             switch (this) {
                 case NEO_1_21:
                     return MCVersion.v1_21;
+                case FORGE_1_18:
+                    return MCVersion.v1_18;
                 case FORGE_1_16:
                     return MCVersion.v1_16;
                 case FORGE_1_12:
@@ -215,6 +224,7 @@ public @interface Mod {
                 case NEO_1_21:
                     return Modloader.NEOFORGE;
 
+                case FORGE_1_18:
                 case FORGE_1_16:
                 case FORGE_1_12:
                 case FORGE_1_7_10:
