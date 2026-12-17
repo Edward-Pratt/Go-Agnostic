@@ -85,9 +85,12 @@ public @interface Mod {
 
 
         /**
-         * Forge 1.16.
+         * Forge 1.18, including 1.18.2.
          */
         FORGE_1_18,
+        /**
+         * Forge 1.16.
+         */
         FORGE_1_16,
         /**
          * Forge 1.12.
@@ -99,7 +102,7 @@ public @interface Mod {
         FORGE_1_7_10,
 
         /**
-         * Fabric 1.18.
+         * Fabric 1.18, including 1.18.2.
          */
         FABRIC_1_18;
 
