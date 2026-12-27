@@ -7,11 +7,12 @@ import java.util.function.Consumer;
 
 
 import goagnosticmodgroup.goagnosticmodid.goagnosticmodid;
-import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Marker;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
@@ -44,7 +45,9 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
         AtomicBoolean success = new AtomicBoolean(); //this is just used to deal with effectively final bs
         ServerLevel serverWorld = goagnosticmodid.server.overworld();
         //ugh
-        CommandSource source = new CommandSource() {
+        //Some mods, such as spark, reply to the source's entity and use the console if there isn't one.
+        //So this is an entity as well as the source. It's never added to the world.
+        Marker source = new Marker(EntityType.MARKER, serverWorld) {
 
             @Override
             public boolean acceptsSuccess() {
@@ -68,7 +71,7 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
             
         };
         CommandSourceStack stack = new CommandSourceStack(source, Vec3.atLowerCornerOf(serverWorld.getSharedSpawnPos()), Vec2.ZERO, serverWorld, 4, "goagnosticmodid command runner",
-         new TextComponent("goagnosticmodid command runner"), goagnosticmodid.server, null)
+         new TextComponent("goagnosticmodid command runner"), goagnosticmodid.server, source)
             .withCallback((ctx, succeeded, result) -> {
                 success.set(succeeded);
             });
