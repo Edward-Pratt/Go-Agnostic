@@ -4,10 +4,10 @@ import java.io.File;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Consumer;
 
 import com.mojang.math.Vector3d;
 
-import computer.heather.goagnostic.api.command.CommandResult;
 import goagnosticmodgroup.goagnosticmodid.goagnosticmodid;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
@@ -42,8 +42,7 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
     }
 
     @Override
-    public CommandResult executeCommand(String command) {
-        StringBuilder builder = new StringBuilder();
+    public boolean executeCommand(String command, Consumer<String> output) {
         AtomicBoolean success = new AtomicBoolean(); //this is just used to deal with effectively final bs
         ServerLevel serverWorld = goagnosticmodid.server.overworld();
         //ugh
@@ -66,7 +65,7 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
 
             @Override
             public void sendMessage(Component component, UUID uuid) {
-                builder.append(component.getString() + "\n");
+                output.accept(component.getString());
             }
             
         };
@@ -79,7 +78,7 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
         
         goagnosticmodid.server.getCommands().performCommand(stack, command);
 
-        return new CommandResult(builder.toString(), success.get());
+        return success.get();
     }
 
     @Override

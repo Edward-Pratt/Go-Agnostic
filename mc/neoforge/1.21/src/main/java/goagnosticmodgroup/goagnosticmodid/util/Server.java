@@ -2,8 +2,8 @@ package goagnosticmodgroup.goagnosticmodid.util;
 
 import java.io.File;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Consumer;
 
-import computer.heather.goagnostic.api.command.CommandResult;
 import goagnosticmodgroup.goagnosticmodid.goagnosticmodid;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
@@ -33,15 +33,14 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
     }
 
     @Override
-    public CommandResult executeCommand(String command) {
-        StringBuilder builder = new StringBuilder();
+    public boolean executeCommand(String command, Consumer<String> output) {
         AtomicBoolean success = new AtomicBoolean(); //this is just used to deal with effectively final bs
         //ugh
         CommandSource source = new CommandSource() {
 
             @Override
             public void sendSystemMessage(Component component) {
-                builder.append(component.getString() + "\n");
+                output.accept(component.getString());
             }
 
             @Override
@@ -67,7 +66,7 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
         
         goagnosticmodid.server.getCommands().performPrefixedCommand(stack, command);
 
-        return new CommandResult(builder.toString(), success.get());
+        return success.get();
     }
 
     @Override
