@@ -43,7 +43,9 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
         //ugh
         //Some mods, such as spark, tell sources apart by their entity or name, and took this for the console.
         //So this is an entity as well as the source. It's never added to the world.
-        Marker source = new Marker(EntityType.MARKER, serverWorld) {
+        //The type is PLAYER because Minecraft can't create one of those. With MARKER, a teleport to another dimension
+        //would leave a copy of this in the world.
+        Marker source = new Marker(EntityType.PLAYER, serverWorld) {
 
             @Override
             public void sendSystemMessage(Component component) {
